@@ -132,7 +132,7 @@
 
 - `@page { size: A4 portrait; margin: 13mm 12mm 13mm; }` — `인쇄 / PDF 저장` 버튼(`window.print()`) 또는 브라우저 인쇄.
 - **1쪽 = 표지 마스트헤드 페이지**: `2013 JUNE / Vol. 001` + 워드마크(92mm) + 테마 + 짧은 실선 + 1px 괘선, 이어서
-  히어로(키커·`Cavallo` 36pt·태그라인·안내 상자·표지 이미지 62mm·통계 4칸). `break-after: page`.
+  히어로(키커·`Vol. 001` 36pt·태그라인·안내 상자·표지 이미지 62mm·통계 4칸). `break-after: page`.
 - **챕터 오프너 페이지**: `.runhead--chapter` + 챕터 헤드 + 교정 노트(`.notes--print`). 다음 지면부터 페이지 분리.
 - **지면 페이지(한 지면 = 한 A4 페이지)**: `.plate { break-before: page }`, 카드 폭 168mm 가운데 정렬.
   - `.plate__btn .runhead` 높이 8mm · 글자 8pt · 로고 높이 5mm · 하단 1px `#111`

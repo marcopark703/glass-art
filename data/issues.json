@@ -1,0 +1,313 @@
+{
+  "site": {
+    "title": "GLASS ART",
+    "publication": "(주)ART 507 · 507미술관",
+    "prepared": "2026-12-30",
+    "baseUrl": "https://marcopark703.github.io/glass-art/"
+  },
+  "issues": [
+    {
+      "id": "vol-001",
+      "vol": "Vol. 001",
+      "date": "2013.06",
+      "dateLabel": "2013년 6월",
+      "edition": "창간호",
+      "editionFull": "2013. 06 JUNE (통권 제1호)",
+      "hero": {
+        "word": "Cavallo",
+        "kicker": "Vol. 001 · 2013.06 디지털 아카이브",
+        "tagline": "피노 시뇨레또의 유리 말 《Cavallo》에서 시작된 유리예술 전문지 — (주)ART 507 창간호",
+        "cover": "assets/vol-001/cover.jpg",
+        "coverCaption": "표지 — 이왈종 작품 · Vol. 001 (2013.06)",
+        "notice": "2013년 6월 발행 창간호 디지털 아카이브입니다. 광고 지면과 해외 건축 특집(p.5–25)은 제외하고 순수 유리예술 핵심 19쪽을 수록했습니다. 연락처·인터뷰 시점은 발행 당시 기준입니다."
+      },
+      "stats": [
+        { "k": "수록 지면", "v": "19쪽" },
+        { "k": "원본", "v": "44쪽 · Vol. 001" },
+        { "k": "발행", "v": "2013.06" },
+        { "k": "발행처", "v": "(주)ART 507" }
+      ],
+      "sections": [
+        {
+          "id": "opening",
+          "no": "01",
+          "nav": "창간사",
+          "kicker": "PUBLISHER'S COLUMN · CONTENTS",
+          "title": "창간의 말",
+          "subtitle": "GLASS ART의 빛나는 탄생",
+          "lead": "2013년 6월, (주)ART 507이 펴낸 유리예술 전문지 《GLASS ART》의 첫 장. 피노 시뇨레또의 《Cavallo》가 표제 화보로 실린 지면 02의 STAFF·CONTENTS, 조양규 발행인의 창간사, 그리고 뮤지엄을 닮은 공간 제안이 이어진다.",
+          "notes": [
+            { "text": "지면 02의 표제작은 피노 시뇨레또(Pino Signoretto, 1944~)의 《Cavallo》(말) — 높이 1.6m, 길이 1.6m, 무게 400kg, 다양한 색상의 유리와 소로 만든 대룡(칸네 Canne) 기법." }
+          ],
+          "pages": [
+            {
+              "img": "assets/vol-001/p04.jpg",
+              "folio": "지면 02",
+              "pdfPage": 4,
+              "label": "Cavallo · STAFF · CONTENTS",
+              "caption": "표제 화보 피노 시뇨레또 《Cavallo》와 편집진 STAFF, 목차.",
+              "tags": ["표제 화보", "목차"]
+            },
+            {
+              "img": "assets/vol-001/p05.jpg",
+              "folio": "지면 03",
+              "pdfPage": 5,
+              "label": "PUBLISHER'S COLUMN",
+              "caption": "GLASS ART의 빛나는 탄생 — 글_조양규.",
+              "tags": ["발행인 칼럼"]
+            },
+            {
+              "img": "assets/vol-001/p06.jpg",
+              "folio": "지면 04",
+              "pdfPage": 6,
+              "label": "INTERIOR — MUSEUM STYLE",
+              "caption": "뮤지엄을 닮은 공간과 유리 오브제 — 인테리어 제안.",
+              "tags": ["인테리어"]
+            }
+          ]
+        },
+        {
+          "id": "roster",
+          "no": "02",
+          "nav": "32인 도록",
+          "kicker": "PICTORIAL",
+          "title": "32 KOREAN GLASS ARTISTS",
+          "subtitle": "한국 유리예술가 32인 도록 — 지면 26–27",
+          "lead": "한국 현대 유리조형을 이끄는 32인의 작가와 대표작을 두 지면에 걸쳐 한눈에 담은 도록 화보. 번호 1–32가 지면 26과 27에 나뉘어 이어진다.",
+          "badge": null,
+          "notes": [
+            { "kind": "correction", "title": "오타 정정 노트 (원문 유지)", "text": "18. 장상건 Untitle → Untitled · 22. 허혜욱 Klin cast → Kiln cast · 10. 조현성 작품 단위 '450(m)' 표기 원문 재확인 필요." },
+            { "text": "작가명·작품명·크기는 2013년 창간호 지면 표기 그대로 수록했습니다." }
+          ],
+          "pages": [
+            {
+              "img": "assets/vol-001/p28.jpg",
+              "folio": "지면 26",
+              "pdfPage": 28,
+              "label": "32 KOREAN GLASS ARTISTS — 1–12",
+              "caption": "한국 유리예술가 32인 도록, 번호 1–12.",
+              "tags": ["도록"]
+            },
+            {
+              "img": "assets/vol-001/p29.jpg",
+              "folio": "지면 27",
+              "pdfPage": 29,
+              "label": "32 KOREAN GLASS ARTISTS — 13–32",
+              "caption": "한국 유리예술가 32인 도록, 번호 13–32.",
+              "tags": ["도록"]
+            }
+          ]
+        },
+        {
+          "id": "fantasia",
+          "no": "03",
+          "nav": "판타지아 1·2",
+          "kicker": "PICTORIAL",
+          "title": "GLASS ART FANTASIA",
+          "subtitle": "베니스 글라스 판타지아 in 청도 · 2012 글라스 아트 판타지아 in 청평",
+          "lead": "무라노의 기법과 한국적 서사를 잇는 유리 판타지아 전시 화보. 2011년 청도(베니스 글라스 판타지아)와 2012년 청평(글라스 아트 판타지아 — 이왈종 원작) 두 해의 현장을 차례로 담았다.",
+          "notes": [],
+          "pages": [
+            {
+              "img": "assets/vol-001/p30.jpg",
+              "folio": "지면 28",
+              "pdfPage": 30,
+              "label": "GLASS ART FANTASIA 1",
+              "caption": "첫 번째 판타지아 — 유리 조형과 전시 현장.",
+              "tags": ["화보"]
+            },
+            {
+              "img": "assets/vol-001/p31.jpg",
+              "folio": "지면 29",
+              "pdfPage": 31,
+              "label": "베니스 글라스 판타지아 in 청도 (2011)",
+              "caption": "2011 대구 세계 육상 선수권 대회 개최 기념 · 2011.7.29–9.15 · 경북 청도군 화양읍 송금리 페루아세트장 및 와인터널 · 피노 시뇨레또, 스카이본 가문, 프리울리 프로페셔널 모자이크 외 80여 점.",
+              "tags": ["2011", "청도"]
+            },
+            {
+              "img": "assets/vol-001/p32.jpg",
+              "folio": "지면 30",
+              "pdfPage": 32,
+              "label": "GLASS ART FANTASIA 2",
+              "caption": "두 번째 판타지아 — 이왈종 화백의 원작을 유리로 옮긴 전시 화보.",
+              "tags": ["화보"]
+            },
+            {
+              "img": "assets/vol-001/p33.jpg",
+              "folio": "지면 31",
+              "pdfPage": 33,
+              "label": "2012 글라스 아트 판타지아 in 청평",
+              "caption": "유니세프 지원 이왈종 희망의 세계 · 2012.10.8–11.7 · 청평 호수 설악 회곡리, 레드박스, 회곡 예배당, 회곡 초교 · 이왈종 원작, 남서울대학교 환경조형학과 편종필 교수 외 20명(FUSING 기법 제작).",
+              "tags": ["2012", "청평"]
+            }
+          ]
+        },
+        {
+          "id": "interview",
+          "no": "04",
+          "nav": "윤호진 인터뷰",
+          "kicker": "INTERVIEW · PICTORIAL",
+          "title": "윤호진 교수 인터뷰",
+          "subtitle": "공간을 더욱 고급스럽게 만드는 글라스 아트",
+          "lead": "남서울대학교 글라스조형과 윤호진 교수가 말하는 공간 속 유리조형예술의 역할. 이어서 Dale Chihuly의 설치 화보를 실었다.",
+          "badge": "2013년 6월 발행 당시 인터뷰 아카이브",
+          "notes": [
+            { "text": "지면 32의 인터뷰는 2013년 6월 창간호 발행 당시 시점의 내용입니다." },
+            { "text": "지면 33 화보 출처 표기: 작가 Dale Chihuly." }
+          ],
+          "pages": [
+            {
+              "img": "assets/vol-001/p34.jpg",
+              "folio": "지면 32",
+              "pdfPage": 34,
+              "label": "INTERVIEW — 윤호진 교수",
+              "caption": "공간을 더욱 고급스럽게 만드는 글라스 아트 — 2013년 6월 발행 당시 인터뷰.",
+              "tags": ["2013년 6월 인터뷰 아카이브"]
+            },
+            {
+              "img": "assets/vol-001/p35.jpg",
+              "folio": "지면 33",
+              "pdfPage": 35,
+              "label": "Dale Chihuly — 화보",
+              "caption": "작가 Dale Chihuly (지면 표기).",
+              "tags": ["화보"]
+            }
+          ]
+        },
+        {
+          "id": "columns",
+          "no": "05",
+          "nav": "칼럼",
+          "kicker": "COLUMN",
+          "title": "유리의 두 가지 시선",
+          "subtitle": "유리조형예술의 세계 · 유리란 무엇인가?",
+          "lead": "유리조형예술의 현장을 조망하는 편종필 교수의 칼럼과, 유리라는 재료의 정체를 해설하는 윤승연의 글을 나란히 실었다.",
+          "notes": [],
+          "pages": [
+            {
+              "img": "assets/vol-001/p36.jpg",
+              "folio": "지면 34",
+              "pdfPage": 36,
+              "label": "COLUMN — 유리조형예술의 세계",
+              "caption": "유리조형예술의 세계 — 편종필 교수.",
+              "tags": ["칼럼"]
+            },
+            {
+              "img": "assets/vol-001/p37.jpg",
+              "folio": "지면 35",
+              "pdfPage": 37,
+              "label": "COLUMN — 유리란 무엇인가?",
+              "caption": "유리란 무엇인가? — 윤승연.",
+              "tags": ["칼럼"]
+            }
+          ]
+        },
+        {
+          "id": "fengshui",
+          "no": "06",
+          "nav": "풍수",
+          "kicker": "SPECIAL",
+          "title": "풍수학으로 분석한 좋은 빌리지의 조건",
+          "subtitle": "청평 설악 옴스 빌리지",
+          "lead": "청평 설악 옴스 빌리지를 소재로, 풍수학의 시선에서 '좋은 빌리지'의 조건을 읽은 특집. 조감도와 번호 도판을 함께 실었다.",
+          "notes": [
+            { "text": "지면 36–37 특집은 2013년 발행 당시의 청평 설악 옴스 빌리지 계획을 기준으로 한 내용입니다. 도판 출처 표기는 확인이 필요한 지면입니다." }
+          ],
+          "pages": [
+            {
+              "img": "assets/vol-001/p38.jpg",
+              "folio": "지면 36",
+              "pdfPage": 38,
+              "label": "SPECIAL — 좋은 빌리지의 조건 (1)",
+              "caption": "하늘에서 본 설악 옴스 빌리지 조감도와 풍수 분석.",
+              "tags": ["특집"]
+            },
+            {
+              "img": "assets/vol-001/p39.jpg",
+              "folio": "지면 37",
+              "pdfPage": 39,
+              "label": "SPECIAL — 좋은 빌리지의 조건 (2)",
+              "caption": "지면 37 — 풍수 분석 이어서.",
+              "tags": ["특집"]
+            }
+          ]
+        },
+        {
+          "id": "gallery",
+          "no": "07",
+          "nav": "이왈종 갤러리",
+          "kicker": "GALLERY — WAL CHONG, LEE",
+          "title": "이왈종 6인의 만찬 테이블",
+          "subtitle": "그리고 WAL CHONG, LEE 아트상품",
+          "lead": "이왈종 화백의 그림을 담은 식기로 차린 '6인의 만찬 테이블'과 아트상품. 화보 촬영은 월간 《바앤다이닝》이 함께했다. PC에서는 지면 38–39를 한 장의 스프레드로, 클릭 후 라이트박스에서도 두 쪽 펼침으로 볼 수 있다.",
+          "notes": [
+            { "text": "지면 38–39 화보 출처: 사진 KIM EUN JU(월간 바앤다이닝) · 푸드 (주)아모제 푸드, 스칼렛 Scarlett(American dining) · 식기 이왈종 세라믹 아트상품(ART 507). 지면 40 참조." },
+            { "text": "연락처(02-507-5755)와 홈페이지 주소(www.art507.com)는 2013년 발행 당시 기준입니다." }
+          ],
+          "pages": [
+            {
+              "img": "assets/vol-001/p40.jpg",
+              "folio": "지면 38",
+              "pdfPage": 40,
+              "label": "이왈종 6인의 만찬 테이블 (1)",
+              "caption": "PHOTO by KIM EUN JU (월간 바앤다이닝).",
+              "tags": ["갤러리", "스프레드"],
+              "spread": "cham"
+            },
+            {
+              "img": "assets/vol-001/p41.jpg",
+              "folio": "지면 39",
+              "pdfPage": 41,
+              "label": "이왈종 6인의 만찬 테이블 (2)",
+              "caption": "FOOD by (주)아모제 푸드, 스칼렛 Scarlett (American dining) · KITCHENWARE by 이왈종 세라믹 아트상품 (ART 507).",
+              "tags": ["갤러리", "스프레드"],
+              "spread": "cham"
+            },
+            {
+              "img": "assets/vol-001/p42.jpg",
+              "folio": "지면 40",
+              "pdfPage": 42,
+              "label": "WAL CHONG, LEE — 아트상품",
+              "caption": "이왈종 아트상품 — 구입문의 02-507-5755 · www.art507.com · 아트507에서 판매하는 이왈종 화백의 아트상품은 유니세프를 후원합니다.",
+              "tags": ["아트상품"]
+            },
+            {
+              "img": "assets/vol-001/p44.jpg",
+              "folio": "뒷표지",
+              "pdfPage": 44,
+              "label": "ART 507 — Back Cover",
+              "caption": "이왈종 아트상품 24점 콜라주.",
+              "tags": ["뒷표지"]
+            }
+          ]
+        }
+      ],
+      "colophon": {
+        "id": "colophon",
+        "no": "08",
+        "nav": "발행정보",
+        "kicker": "COLOPHON",
+        "title": "발행정보",
+        "subtitle": "Vol. 001 · 2013.06 · (주)ART 507",
+        "rows": [
+          { "k": "제호", "v": "GLASS ART — Vol. 001 (창간호 · 통권 제1호)" },
+          { "k": "발행", "v": "2013년 6월 (2013. 06 JUNE)" },
+          { "k": "테마", "v": "Umelecke Sklo Village “옴스 빌리지” — 청평, 설악" },
+          { "k": "발행처", "v": "(주)ART 507" },
+          { "k": "발행인", "v": "조양규" },
+          { "k": "편집 · 제작", "v": "(주)워크컴퍼니 — Director 이성곤 · Design 이홍, 정태은 · Edit 바앤다이닝 편집팀 · Photo 바앤다이닝 사진팀" },
+          { "k": "연락처 (2013년 당시)", "v": "T. 02-507-5755 · www.art507.com · ykceo@hotmail.com" },
+          { "k": "디지털 아카이브", "v": "2026-12-30 제작 · 원본 44쪽 중 순수 유리예술 19쪽 수록" }
+        ],
+        "included": "지면 02–04 (3쪽) · 지면 26–40 (15쪽) · 뒷표지 (1쪽) = 19쪽",
+        "excluded": [
+          "표지 (PDF p.1) — 히어로 장식 이미지로만 사용, 수록 쪽 수에 포함하지 않음",
+          "BOMBARDIER 전면 광고 2면 (PDF p.2–3)",
+          "20 BEST CONTEMPORARY ARCHITECTS — 해외 건축 책 전재 위험 (지면 05–25, 21쪽, PDF p.7–27)",
+          "하나금융그룹 전면 광고 (지면 41, PDF p.43)"
+        ],
+        "copyright": "지면 저작권: (c) 2013 이 책의 저작권은 (주)ART 507에 있습니다. (창간호 지면 02 표기 그대로) · 이 디지털 아카이브는 (주)ART 507의 창간호 지면 중 광고·해외 건축 특집을 제외한 유리예술 지면만을 수록했습니다."
+      }
+    }
+  ]
+}

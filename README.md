@@ -1,0 +1,44 @@
+# GLASS ART — Digital Archive (Vol. 001, 2013)
+
+(주)ART 507 · 507미술관이 2013년 6월 펴낸 유리예술 전문지 《GLASS ART》 창간호(Vol. 001)의 디지털 아카이브입니다.
+광고 지면과 해외 건축 특집을 제외한 **순수 유리예술 핵심 19쪽**을 고해상도(긴 변 1700px)로 수록했고, 웹 매거진과 A4 인쇄/PDF 출력을 함께 지원합니다.
+
+- 라이브: https://marcopark703.github.io/glass-art/
+- 구성: `index.html`(허브) + `assets/css/site.css` + `assets/js/site.js` + `data/issues.json` + `data/open-calls.json`
+
+## 수록 지면 (19쪽)
+
+| 구역 | 지면 | PDF 원쪽 | 파일 |
+|---|---|---|---|
+| 01 창간사 | 지면 02 Cavallo · STAFF · CONTENTS | p.4 | `assets/vol-001/p04.jpg` |
+| 01 창간사 | 지면 03 PUBLISHER'S COLUMN (조양규) | p.5 | `assets/vol-001/p05.jpg` |
+| 01 창간사 | 지면 04 INTERIOR — MUSEUM STYLE | p.6 | `assets/vol-001/p06.jpg` |
+| 02 32인 도록 | 지면 26–27 32 KOREAN GLASS ARTISTS | p.28–29 | `p28.jpg`, `p29.jpg` |
+| 03 판타지아 1·2 | 지면 28–31 GLASS ART FANTASIA 1·2 | p.30–33 | `p30.jpg`–`p33.jpg` |
+| 04 인터뷰 | 지면 32 윤호진 교수 인터뷰 (2013년 6월 당시) | p.34 | `p34.jpg` |
+| 04 인터뷰 | 지면 33 Dale Chihuly 화보 | p.35 | `p35.jpg` |
+| 05 칼럼 | 지면 34 유리조형예술의 세계 (편종필) | p.36 | `p36.jpg` |
+| 05 칼럼 | 지면 35 유리란 무엇인가? (윤승연) | p.37 | `p37.jpg` |
+| 06 풍수 | 지면 36–37 좋은 빌리지의 조건 | p.38–39 | `p38.jpg`, `p39.jpg` |
+| 07 이왈종 갤러리 | 지면 38–39 이왈종 6인의 만찬 테이블 (PC 스프레드) | p.40–41 | `p40.jpg`, `p41.jpg` |
+| 07 이왈종 갤러리 | 지면 40 WAL CHONG, LEE 아트상품 | p.42 | `p42.jpg` |
+| 07 이왈종 갤러리 | 뒷표지 ART 507 콜라주 | p.44 | `p44.jpg` |
+
+히어로용 표지: `assets/vol-001/cover.jpg` (PDF p.1 — 이왈종 작품, 수록 19쪽에 포함하지 않음).
+
+## 제외 지면
+
+- 표지 PDF p.1 — 히어로 장식으로만 사용
+- BOMBARDIER 전면 광고 2면 — PDF p.2–3
+- `20 BEST CONTEMPORARY ARCHITECTS` (해외 건축 책 전재 위험) — 지면 05–25, 21쪽, PDF p.7–27
+- 하나금융그룹 전면 광고 — 지면 41, PDF p.43
+
+> 첨부 PDF는 실제 쪽 번호가 지면 번호보다 2쪽 앞섭니다(지면 02 = PDF p.4). 파일명 `pXX.jpg`는 실제 PDF 쪽 번호를 따릅니다.
+
+## 운영 메모
+
+- **협찬/광고 슬롯**: `index.html`의 `<aside class="sponsor" data-sponsor="slot">`은 CSS로 숨겨져 있습니다. 협찬사가 생기면 해당 요소의 `data-sponsor="slot"`을 `data-sponsor="on"`으로 바꾸고 로고·문구를 넣으면 나타납니다.
+- **Vol. 002 보드**: `data/open-calls.json`의 `plans`·`cards`·`submit`을 고치면 `NEWS & OPEN CALL` 구역에 반영됩니다. `submit.formUrl`에 Google Forms 주소를 넣으면 '작가 등록 · 근황 제보' 버튼이 열립니다.
+- **지면 교정 메모**: `data/issues.json`의 `notes`에 오타 정정·출처 안내가 들어 있습니다(원문 지면은 그대로 유지).
+- **인쇄/PDF**: 상단 `인쇄 / PDF 저장` 버튼(`window.print()`) → A4 세로, 섹션별 페이지 나눔, 내비게이션·탭·라이트박스 숨김.
+- 로컬 미리보기: `python3 -m http.server 8080` 후 `http://localhost:8080/`.

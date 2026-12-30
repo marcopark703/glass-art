@@ -120,7 +120,18 @@
   - 우: *`Published by`* **`ART 507`** · `2013 JUNE · Vol. 001 Archive` · `Digital Archive prepared YYYY-MM-DD`
   - 크레딧 문장(원서 지면 02 하단 그대로): `(주)ART 507은 예술문화와 아트플랫폼 커뮤니티 큐레이션으로 CEO들의 창조경영을 지원하고 있습니다.` / `(c) 2013 이 책의 저작권은 (주)ART 507에 있습니다.` / 저작권 보호 문구 / `T. 02-507-5755 · www.art507.com · ykceo@hotmail.com` + 아카이브 안내(`.sitefoot__note`).
   - 맨 아래 가운데 `ART 507`(Inter 700, 자간 .22em, `#595757`) — 원서 뒷표지 하단 표기.
-- **Vol. 002부터**: 연도·Vol.·아카이브 제작일만 교체. 크레딧 문장은 유지.
+- 위 내용은 **Vol. 001(2013) 원서 아카이브 기준**이다. `(주)ART 507`(띄어쓰기), `T. 02-507-5755 · www.art507.com · ykceo@hotmail.com`, `(c) 2013 …` 같은 2013년 표기는 **역사적 원문**이므로 지우거나 고치지 않는다. Vol. 002의 새 크레딧은 아래 4-5를 따른다.
+
+### 4-5. Vol. 002부터의 발행정보 · 크레딧 (확정, 2026-12-30 사용자 지시)
+| 항목 | Vol. 002 이후 값 | 비고 |
+|---|---|---|
+| 발행처 | **`(주)ART507`** | `ART`와 `507`을 **붙여쓴다**(공백 금지). `(주)ART 507`·`ART 507` 표기는 Vol. 001 원서 아카이브 지면·2013년 기록에만 남긴다. |
+| 만든이 | **박형준** | Vol. 002부터 새로 발행되는 호의 제작·디지털 아카이브 크레딧에 넣는다. |
+| 연락처 | **`0504-0800-1177`** · **`marco@novabossa.co.kr`** | Vol. 002 보드·새 호 푸터/콜로폰/문의 안내에 쓰는 현재 연락처. 2013년 `02-507-5755`·`ykceo@hotmail.com`으로 대체하지 않는다(그쪽은 Vol. 001 원문). |
+
+- **적용 범위**: Vol. 002의 `data/issues.json` 새 이슈 `colophon`(발행처·만든이·연락처 행), Vol. 002 푸터·`<meta name="author">`·JSON-LD `publisher`, `NEWS & OPEN CALL` 보드의 안내 문구.
+- **Vol. 001 아카이브는 그대로**: 현 `index.html` 푸터·콜로폰의 `(주)ART 507`, `T. 02-507-5755 · www.art507.com · ykceo@hotmail.com`, `(c) 2013` 표기는 2013년 발행 원서 기준이므로 유지한다.
+- **Vol. 002부터**: 연도·Vol.·아카이브 제작일을 교체하고, 발행처·만든이·연락처는 이 표를 따른다. 크레딧 문장(예술문화 지원·저작권 보호)은 유지하되 발행처 표기는 `(주)ART507`로 통일한다.
 
 ## 5. 챕터 · 칼럼 · 도록 레이아웃 규칙
 
@@ -167,6 +178,7 @@
 - [ ] `data/issues.json`에 새 이슈 객체 추가(`id: "vol-002"`, `vol`, `date`, `edition`, `hero`, `stats`, `sections[].pages[]`, `colophon`). `issues[0]`이 현재 표시되는 호이므로 Vol. 002를 맨 앞에 둘지, 001을 아카이브로 남길지 결정.
 - [ ] `index.html` 표지·메타 교체: `<title>`·og/twitter·JSON-LD의 호수, `.brand__vol`(`Vol. 001 · 2013 JUNE`), 푸터 `.sitefoot__pub`·메타, canonical/og:url(호별 페이지로 분리하면 경로·canonical도). **히어로는 `data/issues.json`의 `hero` 객체만 바꾸면 된다**: `hero.date` / `hero.vol` / `hero.themeEn` / `hero.themeKr` / `hero.themePlace` / `hero.kicker` / `hero.cover` / `hero.coverAlt` / `hero.coverCaption` / `hero.notice`. 히어로 아트워크는 `assets/vol-002/cover-artwork.jpg`처럼 **그 호 대표 작품만 크롭**해서 넣는다(로고·제목이 인쇄된 표지 전체를 넣으면 중복).
 - [ ] `assets/og-image.jpg`를 새 호 마스트헤드로 교체(흰 바탕 + 워드마크 + 새 `2013 JUNE`/`Vol.` 표기).
+- [ ] Vol. 002 크레딧(4-5): 발행처 `(주)ART507`(붙여쓰기) · 만든이 `박형준` · 연락처 `0504-0800-1177` · `marco@novabossa.co.kr`. Vol. 001(2013) 원문 `(주)ART 507`·`02-507-5755`·`ykceo@hotmail.com`은 지우지 않는다.
 - [ ] 로고 자산(`assets/brand/*`)은 **수정하지 않음**.
 - [ ] 조판 밀도(에디토리얼 조판 밀도 원칙): `.stats`·`.index`는 작은 글씨·좁은 행간의 촘촘한 인쇄물 조판 유지 — 기능·터치 편의를 위해 키우지 않는다.
 - [ ] 협찬/광고 슬롯: `index.html`의 `<aside class="sponsor" data-sponsor="slot">` → 협찬사가 생기면 `data-sponsor="on"`으로 바꾸고 로고·문구를 넣음(둘 다 켜면 상·하단 두 자리).

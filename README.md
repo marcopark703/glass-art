@@ -46,6 +46,7 @@
 - **러닝헤더**: 짝수 지면은 `쪽번호 · Glass Art 로고 · Vol. 001`, 홀수 지면은 `쪽번호 · 2013 JUNE · Published by ART 507` + 1px 실선. 챕터 상단과 각 지면 카드 상단에 `site.js`가 자동으로 그리며, 지면 카드에서는 스캔 이미지 상단에 인쇄된 러닝헤더 띠(65px)를 잘라내고 HTML 러닝헤더로 대신합니다(라이트박스에서는 원본 스캔 전체를 표시). 뒷표지는 원서처럼 러닝헤더 없음.
 - **협찬/광고 슬롯**: `index.html`의 `<aside class="sponsor" data-sponsor="slot">`은 CSS로 숨겨져 있습니다. 협찬사가 생기면 해당 요소의 `data-sponsor="slot"`을 `data-sponsor="on"`으로 바꾸고 로고·문구를 넣으면 나타납니다.
 - **Vol. 002 보드**: `data/open-calls.json`의 `plans`·`cards`·`submit`을 고치면 `NEWS & OPEN CALL` 구역에 반영됩니다. `submit.formUrl`에 Google Forms 주소를 넣으면 '작가 등록 · 근황 제보' 버튼이 열립니다.
+- **Vol. 002부터의 크레딧 (확정)**: 발행처 **`(주)ART507`**(`ART`와 `507` 붙여쓰기) · 만든이 **박형준** · 연락처 **0504-0800-1177** · **marco@novabossa.co.kr**. Vol. 001(2013) 원서 아카이브의 `(주)ART 507`·`T. 02-507-5755`·`ykceo@hotmail.com`·`(c) 2013` 표기는 역사적 원문이라 그대로 유지한다(자세한 기준은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) 4-5).
 - **지면 교정 메모**: `data/issues.json`의 `notes`에 오타 정정·출처 안내가 들어 있습니다(원문 지면은 그대로 유지).
 - **인쇄/PDF**: 상단 `인쇄 / PDF 저장` 버튼(`window.print()`) → A4 세로, 1쪽 표지 마스트헤드, 챕터 오프너 + 교정 노트, 지면당 한 페이지(상단 러닝헤더 + 1px 실선), 지면 38–39는 한 페이지 스프레드, 마지막 콜로폰 + 하단 크레딧. 내비게이션·탭·라이트박스는 숨김.
 - 로컬 미리보기: `python3 -m http.server 8080` 후 `http://localhost:8080/`.

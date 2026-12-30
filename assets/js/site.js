@@ -100,9 +100,12 @@
      Chapters & plates
      ------------------------------------------------------------------------ */
   function registerPage(page, sec) {
+    var folioText = page.folio || '';
     state.pages.push({
       img: page.img,
       folio: page.folio,
+      folioNum: /^지면\s*\d/.test(folioText) ? parseInt(folioText.replace(/[^0-9]/g, ''), 10) : NaN,
+      hasHeader: /^지면\s*\d/.test(folioText),
       pdfPage: page.pdfPage,
       label: page.label,
       caption: page.caption,
@@ -112,6 +115,49 @@
       sectionTitle: sec.title
     });
     return state.pages.length - 1;
+  }
+
+  /* ------------------------------------------------------------------------
+     Running header — 원서 규칙 그대로
+     짝수 지면: 쪽번호 · Glass Art 로고 · Vol. 001
+     홀수 지면: 쪽번호 · 2013 JUNE · Published by ART 507
+     하단 1px 실선.
+     ------------------------------------------------------------------------ */
+  function buildRunhead(folioText, opts) {
+    opts = opts || {};
+    var wrap = el('div', 'runhead' + (opts.scope ? ' runhead--' + opts.scope : ''));
+    var num = folioText ? parseInt(String(folioText).replace(/[^0-9]/g, ''), 10) : NaN;
+    var odd = !isNaN(num) && (num % 2 === 1);
+    var folioLabel = opts.label || (isNaN(num) ? '' : (num < 10 ? '0' + num : '' + num));
+    wrap.appendChild(el('span', 'runhead__folio', folioLabel));
+
+    var center = el('span', 'runhead__center');
+    if (odd) {
+      var date = el('span', 'runhead__date');
+      date.appendChild(el('span', 'runhead__year', '2013'));
+      date.appendChild(el('strong', 'runhead__month', 'JUNE'));
+      center.appendChild(date);
+    } else {
+      var logo = el('img', 'runhead__logo');
+      logo.src = 'assets/brand/glass-art-wordmark.png';
+      logo.alt = 'Glass Art';
+      logo.width = 3708;
+      logo.height = 752;
+      logo.decoding = 'async';
+      center.appendChild(logo);
+    }
+    wrap.appendChild(center);
+
+    var right = el('span', 'runhead__right');
+    if (odd) {
+      right.appendChild(el('em', 'runhead__by', 'Published by'));
+      right.appendChild(el('strong', 'runhead__pub', 'ART 507'));
+    } else {
+      right.appendChild(el('em', 'runhead__vol', 'Vol. 001'));
+    }
+    wrap.appendChild(right);
+    wrap.setAttribute('aria-hidden', 'true');
+    return wrap;
   }
 
   function buildCaption(page) {
@@ -128,6 +174,10 @@
     btn.type = 'button';
     btn.setAttribute('data-idx', String(idx));
     btn.setAttribute('aria-label', page.folio + ' — ' + page.label + ' 크게 보기');
+    // 원서 지면의 상단 러닝헤더(스캔 상단 65px 띠)는 화면·인쇄에서 HTML 러닝헤더로 대신한다.
+    var hasHeader = /^지면\s*\d/.test(page.folio || '');
+    if (hasHeader) btn.appendChild(buildRunhead(page.folio));
+    var crop = el('span', 'plate__crop' + (hasHeader ? ' plate__crop--head' : ''));
     var img = el('img');
     img.src = page.img;
     img.alt = page.folio + ' — ' + page.label;
@@ -135,9 +185,10 @@
     img.decoding = 'async';
     img.width = 1165;
     img.height = 1700;
+    crop.appendChild(img);
     var zoom = el('span', 'plate__zoom', '+');
     zoom.setAttribute('aria-hidden', 'true');
-    btn.appendChild(img);
+    btn.appendChild(crop);
     btn.appendChild(zoom);
     btn.addEventListener('click', function () { openLightbox(idx); });
     return btn;
@@ -166,6 +217,17 @@
     return wrap;
   }
 
+  function buildNotes(notes, extraClass) {
+    var ul = el('ul', 'notes' + (extraClass ? ' ' + extraClass : ''));
+    notes.forEach(function (n) {
+      var li = el('li', 'note' + (n.kind === 'correction' ? ' note--correction' : ''));
+      if (n.title) li.appendChild(el('strong', 'note__title', n.title));
+      li.appendChild(document.createTextNode(n.text));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
   function renderChapters(issue) {
     var host = $('#chapters');
     if (!host) return;
@@ -175,6 +237,10 @@
       var art = el('article', 'chapter');
       art.id = sec.id;
       art.setAttribute('data-no', sec.no);
+
+      // 챕터(섹션) 상단 러닝헤더 — 섹션 첫 지면의 쪽번호 패리티를 따른다.
+      var secFirst = (sec.pages || [])[0];
+      if (secFirst) art.appendChild(buildRunhead(secFirst.folio, { scope: 'chapter' }));
 
       var head = el('header', 'chapter__head');
       head.appendChild(el('p', 'chapter__no', sec.no));
@@ -186,6 +252,9 @@
       if (sec.badge) body.appendChild(el('p', 'badge', sec.badge));
       head.appendChild(body);
       art.appendChild(head);
+
+      // 인쇄에서는 교정 노트를 챕터 오프너 페이지에 함께 싣는다(별도 노트 쪽에 러닝헤더가 없지 않도록).
+      if (sec.notes && sec.notes.length) art.appendChild(buildNotes(sec.notes, 'notes--print'));
 
       var plates = el('div', 'plates');
       var pages = sec.pages || [];
@@ -209,14 +278,7 @@
       art.appendChild(plates);
 
       if (sec.notes && sec.notes.length) {
-        var ul = el('ul', 'notes');
-        sec.notes.forEach(function (n) {
-          var li = el('li', 'note' + (n.kind === 'correction' ? ' note--correction' : ''));
-          if (n.title) li.appendChild(el('strong', 'note__title', n.title));
-          li.appendChild(document.createTextNode(n.text));
-          ul.appendChild(li);
-        });
-        art.appendChild(ul);
+        art.appendChild(buildNotes(sec.notes, 'notes--screen'));
       }
       host.appendChild(art);
     });
@@ -227,6 +289,8 @@
   function renderColophon(c, host) {
     var art = el('article', 'colophon');
     art.id = c.id || 'colophon';
+
+    art.appendChild(buildRunhead(null, { scope: 'chapter', label: 'COLOPHON' }));
 
     var head = el('header', 'chapter__head');
     head.appendChild(el('p', 'chapter__no', c.no || '08'));

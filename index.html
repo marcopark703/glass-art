@@ -50,10 +50,10 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#chapters">본문으로 건너뛰기</a>
 
-  <header class="topbar" id="top">
+  <header class="topbar" id="topbar">
     <div class="topbar__inner">
       <a class="brand" href="#top" aria-label="Glass Art — 맨 위로">
         <img class="brand__mark" src="assets/brand/glass-art-wordmark.png" alt="Glass Art" width="3708" height="752">
@@ -70,37 +70,39 @@
   </header>
 
   <main>
-    <!-- ── HERO (원서 표지 마스트헤드) ─────────────────────────── -->
+    <!-- ── HERO — 원서 1쪽 표지 그대로 (3단: ① 발행일·호수 + Glass Art 로고 ② 이번 호 주제 ③ 표지 화보) ── -->
     <section class="hero" id="hero" aria-labelledby="heroBrand">
-      <div class="hero__masthead">
+      <header class="hero__masthead">
         <div class="hero__topline">
-          <span class="hero__date">2013 JUNE</span>
-          <span class="hero__vol">Vol. 001</span>
+          <span class="hero__date" id="heroDate">2013 JUNE</span>
+          <span class="hero__vol" id="heroVol">Vol. 001</span>
         </div>
         <h1 class="hero__brand" id="heroBrand">
           <img src="assets/brand/glass-art-wordmark.png" alt="Glass Art" width="3708" height="752" fetchpriority="high">
         </h1>
-        <p class="hero__theme">Umelecke Sklo* Village</p>
-        <p class="hero__theme-kr">“옴스 빌리지” — 청평, 설악</p>
+      </header>
+
+      <div class="hero__theme-block">
+        <p class="hero__theme" id="heroTheme">Umelecke Sklo* Village</p>
+        <p class="hero__theme-kr" id="heroThemeKr">“움스 빌리지”</p>
+        <p class="hero__place" id="heroPlace">청평, 설악</p>
         <span class="hero__tick" aria-hidden="true"></span>
       </div>
 
-      <div class="hero__grid">
-        <div class="hero__text">
-          <p class="kicker" id="heroKicker">2013.06 · 통권 제1호 디지털 아카이브</p>
-          <p class="hero__word" id="heroWord">Vol. 001</p>
-          <p class="hero__sub" id="heroTagline">(주)ART 507이 펴낸 유리예술 전문지 창간호 — 옴스 빌리지(청평, 설악)</p>
-          <p class="notice" id="heroNotice" role="note">2013년 6월 발행 창간호 디지털 아카이브입니다. 광고 지면과 해외 건축 특집(p.5–25)은 제외하고 순수 유리예술 핵심 19쪽을 수록했습니다. 연락처·인터뷰 시점은 발행 당시 기준입니다.</p>
-          <div class="hero__actions">
-            <a class="btn" href="#index">목차 보기</a>
-            <a class="btn btn--ghost" href="#opening">첫 지면부터</a>
-          </div>
+      <figure class="hero__cover">
+        <img id="heroCoverImg" src="assets/vol-001/cover-artwork.jpg" alt="Glass Art Vol. 001 표지 화보 — 이왈종 작품" width="961" height="660" fetchpriority="high">
+        <figcaption id="heroCoverCaption">표지사진 — 이왈종 작품 · Vol. 001 (2013.06)</figcaption>
+      </figure>
+
+      <div class="hero__info">
+        <p class="hero__desc" id="heroKicker">2013.06 통권 제1호 디지털 아카이브 — (주)ART 507</p>
+        <p class="notice" id="heroNotice" role="note">2013년 6월 발행 창간호 디지털 아카이브입니다. 광고 지면과 해외 건축 특집(p.5–25)은 제외하고 순수 유리예술 핵심 19쪽을 수록했습니다. 연락처·인터뷰 시점은 발행 당시 기준입니다.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#index">목차 보기</a>
+          <a class="btn btn--ghost" href="#opening">첫 지면부터</a>
         </div>
-        <figure class="hero__cover">
-          <img src="assets/vol-001/cover.jpg" alt="Glass Art Vol. 001 창간호 표지 — 이왈종 작품, Cavallo" width="1165" height="1700" fetchpriority="high">
-          <figcaption id="heroCoverCaption">표지 — 이왈종 작품 · Vol. 001 (2013.06)</figcaption>
-        </figure>
       </div>
+
       <dl class="stats" id="heroStats">
         <div class="stat"><dt>수록 지면</dt><dd>19쪽</dd></div>
         <div class="stat"><dt>원본</dt><dd>44쪽 · Vol. 001</dd></div>
@@ -113,7 +115,6 @@
     <nav class="index" id="index" aria-labelledby="indexTitle">
       <div class="index__head">
         <h2 class="index__title" id="indexTitle">INDEX</h2>
-        <p class="index__hint">번호를 누르면 해당 지면으로 이동합니다</p>
       </div>
       <ol class="index__list" id="indexList"></ol>
     </nav>

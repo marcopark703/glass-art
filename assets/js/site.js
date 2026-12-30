@@ -34,14 +34,24 @@
      ------------------------------------------------------------------------ */
   function renderHero(issue) {
     var hero = issue.hero || {};
-    if (hero.kicker) $('#heroKicker').textContent = hero.kicker;
-    if (hero.word) $('#heroWord').textContent = hero.word;
-    if (hero.tagline) $('#heroTagline').textContent = hero.tagline;
-    if (hero.notice) $('#heroNotice').textContent = hero.notice;
-    if (hero.coverCaption) $('#heroCoverCaption').textContent = hero.coverCaption;
+    function setText(sel, val) {
+      var n = $(sel);
+      if (n && val) n.textContent = val;
+    }
+    setText('#heroDate', hero.date);
+    setText('#heroVol', hero.vol);
+    setText('#heroTheme', hero.themeEn);
+    setText('#heroThemeKr', hero.themeKr);
+    setText('#heroPlace', hero.themePlace);
+    setText('#heroKicker', hero.kicker);
+    setText('#heroNotice', hero.notice);
+    setText('#heroCoverCaption', hero.coverCaption);
     if (hero.cover) {
-      var coverImg = $('.hero__cover img');
-      if (coverImg && coverImg.getAttribute('src') !== hero.cover) coverImg.setAttribute('src', hero.cover);
+      var coverImg = $('#heroCoverImg') || $('.hero__cover img');
+      if (coverImg) {
+        if (coverImg.getAttribute('src') !== hero.cover) coverImg.setAttribute('src', hero.cover);
+        if (hero.coverAlt) coverImg.setAttribute('alt', hero.coverAlt);
+      }
     }
     var stats = $('#heroStats');
     if (stats && Array.isArray(issue.stats)) {
@@ -52,6 +62,38 @@
         wrap.appendChild(el('dd', null, s.v));
         stats.appendChild(wrap);
       });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Top bar — 히어로를 지나 스크롤해야 등장
+     #hero가 상단 바 높이 위로 완전히 빠지면 .topbar.is-visible.
+     ------------------------------------------------------------------------ */
+  function initTopbar() {
+    var bar = $('.topbar');
+    var hero = $('#hero');
+    if (!bar || !hero) return;
+    var shown = false;
+    function setShown(on) {
+      if (on === shown) return;
+      shown = on;
+      bar.classList.toggle('is-visible', on);
+    }
+    var barH = Math.max(0, Math.round(bar.getBoundingClientRect().height)) || 60;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        setShown(!e.isIntersecting);
+      }, { rootMargin: '-' + (barH + 12) + 'px 0px 0px 0px', threshold: 0 });
+      io.observe(hero);
+    } else {
+      var onScroll = function () {
+        var r = hero.getBoundingClientRect();
+        setShown(r.bottom <= barH + 12);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
     }
   }
 
@@ -636,6 +678,7 @@
   }
 
   function boot() {
+    initTopbar();
     initLightbox();
     initTabs();
 

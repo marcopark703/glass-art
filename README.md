@@ -26,7 +26,8 @@
 | 07 이왈종 갤러리 | 지면 40 WAL CHONG, LEE 아트상품 | p.42 | `p42.jpg` |
 | 07 이왈종 갤러리 | 뒷표지 ART 507 콜라주 | p.44 | `p44.jpg` |
 
-히어로용 표지: `assets/vol-001/cover.jpg` (PDF p.1 — 이왈종 작품, 수록 19쪽에 포함하지 않음).
+히어로 표지 화보: `assets/vol-001/cover-artwork.jpg` (961 × 660, 원본 PDF p.1의 표지사진 영역만 추출 — 이왈종 작품. 수록 19쪽에 포함하지 않음).
+원본 표지 전체 스캔 `assets/vol-001/cover.jpg`(1165 × 1700)는 보존(og-image·참고용).
 
 ## 제외 지면
 
@@ -39,6 +40,8 @@
 
 ## 운영 메모
 
+- **표지 히어로(3단 고정 구조)**: ① `2013 JUNE` / `Vol. 001` + 원본 `Glass Art` 워드마크(첫 화면에 딱 1번) → ② 이번 호 메인 주제(`UMELEKE SKLO* VILLAGE` / `“움스 빌리지”` / `청평, 설악` + 1px 실선) → ③ 해당 호 표지 화보(`cover-artwork.jpg`). 그 아래 한 줄 설명·안내 상자·버튼·통계. 값은 모두 `data/issues.json`의 `hero` 객체에서 온다.
+- **상단 바 `.topbar`**: 최상단에서는 숨겨 두고(`opacity 0`, `translateY(-100%)`), 히어로 영역을 지나 스크롤하면 `IntersectionObserver`가 `.is-visible`을 붙여 나타난다. 인쇄에서는 숨김.
 - **원서 톤앤매너**: 바탕은 흰색(`#FFFFFF`), 강조는 검정(`#111111`)과 원서 회색(`#595757`)만. 영문 `Glass Art` 로고는 원서 PDF 1쪽의 벡터 워드마크에서 추출한 `assets/brand/glass-art-wordmark.png`를 쓰고 임의 세리프로 대체하지 않습니다. 서체는 Inter + Pretendard Variable(본문/리드만 Noto Serif KR). 자세한 규칙은 [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
 - **러닝헤더**: 짝수 지면은 `쪽번호 · Glass Art 로고 · Vol. 001`, 홀수 지면은 `쪽번호 · 2013 JUNE · Published by ART 507` + 1px 실선. 챕터 상단과 각 지면 카드 상단에 `site.js`가 자동으로 그리며, 지면 카드에서는 스캔 이미지 상단에 인쇄된 러닝헤더 띠(65px)를 잘라내고 HTML 러닝헤더로 대신합니다(라이트박스에서는 원본 스캔 전체를 표시). 뒷표지는 원서처럼 러닝헤더 없음.
 - **협찬/광고 슬롯**: `index.html`의 `<aside class="sponsor" data-sponsor="slot">`은 CSS로 숨겨져 있습니다. 협찬사가 생기면 해당 요소의 `data-sponsor="slot"`을 `data-sponsor="on"`으로 바꾸고 로고·문구를 넣으면 나타납니다.
